@@ -1,0 +1,601 @@
+﻿
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucas | Portfólio de Edição</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #080808;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+            /* Fundo */
+            body::before {
+                content: "";
+                position: fixed;
+                width: 500px;
+                height: 500px;
+                background: #0066ff;
+                filter: blur(180px);
+                opacity: 0.12;
+                top: -150px;
+                left: -150px;
+                pointer-events: none;
+            }
+
+            body::after {
+                content: "";
+                position: fixed;
+                width: 500px;
+                height: 500px;
+                background: #0066ff;
+                filter: blur(180px);
+                opacity: 0.08;
+                right: -200px;
+                bottom: -200px;
+                pointer-events: none;
+            }
+
+        /* NAVBAR */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(8, 8, 8, 0.75);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: auto;
+            height: 75px;
+            padding: 0 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+            .logo span {
+                color: #0066ff;
+            }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+            nav ul a {
+                color: #aaa;
+                text-decoration: none;
+                font-size: 14px;
+                transition: 0.3s;
+            }
+
+                nav ul a:hover {
+                    color: #fff;
+                }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            max-width: 1200px;
+            margin: auto;
+            padding: 150px 25px 80px;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 8px 14px;
+            border: 1px solid rgba(0,102,255,0.4);
+            background: rgba(0,102,255,0.08);
+            color: #4d91ff;
+            border-radius: 30px;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: clamp(45px, 7vw, 85px);
+            line-height: 0.95;
+            letter-spacing: -4px;
+            margin-bottom: 25px;
+        }
+
+            h1 span {
+                color: #0066ff;
+            }
+
+        .hero p {
+            color: #999;
+            max-width: 600px;
+            line-height: 1.7;
+            font-size: 17px;
+            margin-bottom: 35px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 22px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: #0066ff;
+            color: white;
+        }
+
+            .btn-primary:hover {
+                background: #0052cc;
+                transform: translateY(-3px);
+                box-shadow: 0 10px 30px rgba(0,102,255,0.25);
+            }
+
+        .btn-secondary {
+            border: 1px solid #333;
+            color: white;
+        }
+
+            .btn-secondary:hover {
+                border-color: #0066ff;
+                transform: translateY(-3px);
+            }
+
+        /* SEÇÕES */
+        section {
+            max-width: 1200px;
+            margin: auto;
+            padding: 100px 25px;
+        }
+
+        .section-title {
+            margin-bottom: 45px;
+        }
+
+            .section-title small {
+                color: #0066ff;
+                font-weight: bold;
+                text-transform: uppercase;
+                letter-spacing: 2px;
+                font-size: 11px;
+            }
+
+            .section-title h2 {
+                font-size: 42px;
+                letter-spacing: -2px;
+                margin-top: 10px;
+            }
+
+            .section-title p {
+                color: #777;
+                margin-top: 10px;
+            }
+
+        /* VIDEOS */
+        .videos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .video-card {
+            background: #101010;
+            border: 1px solid #1d1d1d;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.35s;
+        }
+
+            .video-card:hover {
+                transform: translateY(-8px);
+                border-color: rgba(0,102,255,0.5);
+                box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+            }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+        }
+
+            .video-container iframe {
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                border: 0;
+            }
+
+        .video-info {
+            padding: 20px;
+        }
+
+            .video-info h3 {
+                font-size: 17px;
+                margin-bottom: 7px;
+            }
+
+            .video-info p {
+                color: #777;
+                font-size: 13px;
+            }
+
+        /* SOBRE */
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: #999;
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .skill {
+            padding: 22px;
+            background: #101010;
+            border: 1px solid #1d1d1d;
+            border-radius: 12px;
+        }
+
+            .skill strong {
+                display: block;
+                margin-bottom: 6px;
+            }
+
+            .skill span {
+                color: #777;
+                font-size: 13px;
+            }
+
+        /* CONTATO */
+        .contact-box {
+            text-align: center;
+            padding: 70px 25px;
+            border-radius: 20px;
+            border: 1px solid #1d1d1d;
+            background: linear-gradient( 135deg, rgba(0,102,255,0.08), rgba(255,255,255,0.02) );
+        }
+
+            .contact-box h2 {
+                font-size: 42px;
+                margin-bottom: 15px;
+            }
+
+            .contact-box p {
+                color: #888;
+                margin-bottom: 30px;
+            }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid #181818;
+            padding: 30px 25px;
+            text-align: center;
+            color: #555;
+            font-size: 13px;
+        }
+
+        /* ANIMAÇÃO */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.8s ease;
+        }
+
+            .reveal.active {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        /* RESPONSIVO */
+        @media (max-width: 850px) {
+            nav ul {
+                display: none;
+            }
+
+            .videos {
+                grid-template-columns: 1fr;
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                letter-spacing: -2px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            section {
+                padding: 75px 18px;
+            }
+
+            .hero {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            .section-title h2,
+            .contact-box h2 {
+                font-size: 32px;
+            }
+
+            .skills {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">Lucas<span>.</span></div>
+
+            <ul>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#portfolio">Portfólio</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero" id="inicio">
+            <div class="hero-content reveal">
+
+                <div class="tag">EDITOR DE VÍDEOS</div>
+
+                <h1>
+                    Transformo ideias em
+                    <span>vídeos.</span>
+                </h1>
+
+                <p>
+                    Sou editor de vídeos focado em criar conteúdos
+                    dinâmicos, modernos e profissionais. Confira alguns
+                    dos meus trabalhos abaixo.
+                </p>
+
+                <div class="buttons">
+                    <a href="#portfolio" class="btn btn-primary">
+                        Ver portfólio
+                    </a>
+
+                    <a href="#contato" class="btn btn-secondary">
+                        Entrar em contato
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- PORTFÓLIO -->
+        <section id="portfolio">
+
+            <div class="section-title reveal">
+                <small>Meus trabalhos</small>
+                <h2>Portfólio</h2>
+                <p>Alguns projetos editados por mim.</p>
+            </div>
+
+            <div class="videos">
+
+                <div class="video-card reveal">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/f_kcvs-94jA"
+                                title="Projeto 01"
+                                allowfullscreen>
+                        </iframe>
+                    </div>
+
+                    <div class="video-info">
+                        <h3>Projeto 01</h3>
+                        <p>Edição de vídeo</p>
+                    </div>
+                </div>
+
+
+                <div class="video-card reveal">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/Xm3B4BmntXI"
+                                title="Projeto 02"
+                                allowfullscreen>
+                        </iframe>
+                    </div>
+
+                    <div class="video-info">
+                        <h3>Projeto 02</h3>
+                        <p>Edição de vídeo</p>
+                    </div>
+                </div>
+
+
+                <div class="video-card reveal">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/j_pn30paklM"
+                                title="Projeto 03"
+                                allowfullscreen>
+                        </iframe>
+                    </div>
+
+                    <div class="video-info">
+                        <h3>Projeto 03</h3>
+                        <p>Edição de vídeo</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SOBRE -->
+        <section id="sobre">
+
+            <div class="section-title reveal">
+                <small>Quem sou</small>
+                <h2>Sobre mim</h2>
+            </div>
+
+            <div class="about">
+
+                <div class="about-text reveal">
+
+                    <p>
+                        Trabalho com edição de vídeos e busco transformar
+                        materiais simples em conteúdos mais atrativos,
+                        dinâmicos e profissionais.
+                    </p>
+
+                    <p>
+                        Meu objetivo é entender a proposta de cada projeto
+                        e entregar uma edição que combine com o público e
+                        com a identidade do conteúdo.
+                    </p>
+
+                </div>
+
+
+                <div class="skills">
+
+                    <div class="skill reveal">
+                        <strong>🎬 Edição</strong>
+                        <span>Cortes, ritmo e montagem.</span>
+                    </div>
+
+                    <div class="skill reveal">
+                        <strong>✨ Efeitos</strong>
+                        <span>Transições e efeitos visuais.</span>
+                    </div>
+
+                    <div class="skill reveal">
+                        <strong>🎵 Áudio</strong>
+                        <span>Sincronização e tratamento.</span>
+                    </div>
+
+                    <div class="skill reveal">
+                        <strong>🎨 Visual</strong>
+                        <span>Textos, elementos e identidade.</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTATO -->
+        <section id="contato">
+
+            <div class="contact-box reveal">
+
+                <h2>Vamos trabalhar juntos?</h2>
+
+                <p>
+                    Estou disponível para novos projetos e trabalhos
+                    de edição de vídeo.
+                </p>
+
+                <a href="mailto:seuemail@email.com"
+                   class="btn btn-primary">
+                    Entrar em contato
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        © <span id="year"></span> Lucas. Todos os direitos reservados.
+    </footer>
+
+
+    <script>
+    // Ano automático
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+
+    // Animação ao aparecer na tela
+    const elements = document.querySelectorAll(".reveal");
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("active");
+                }
+
+            });
+        },
+        {
+            threshold: 0.12
+        }
+    );
+
+    elements.forEach((element) => {
+        observer.observe(element);
+    });
+    </script>
+
+</body>
+</html>
